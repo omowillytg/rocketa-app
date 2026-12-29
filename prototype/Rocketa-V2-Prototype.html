@@ -1,0 +1,647 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rocketa</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;width:100%;height:100%}body{margin:0;background:#000;display:block;min-height:100vh;min-height:100dvh}
+.phone{width:100vw;height:100vh;height:100dvh;background:#0b1114;color:#fff;position:relative;overflow:hidden}
+.screen{overflow-x:hidden;max-width:100vw;position:absolute;inset:0;padding:26px 22px 110px;overflow-y:auto}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.light{background:#fff;color:#111}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ava{width:46px;height:46px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:900;cursor:pointer;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover}
+.bell{width:46px;height:46px;border-radius:16px;background:#1c262a;border:0;color:#fff;font-size:20px;cursor:pointer}
+.muted{color:#93a3ab;font-size:14px}.light .muted{color:#8a8a8a}
+.bal{font-size:52px;font-weight:850;letter-spacing:-2px;margin:6px 0 18px}.bal small{font-size:26px;color:#93a3ab}
+.pill{border:0;border-radius:99px;padding:13px 22px;font-weight:750;font-size:15px;cursor:pointer}
+.white{background:#fff;color:#111}.darkp{background:#232d31;color:#fff}.grey{background:#f0f0f0;color:#111}
+.edges{position:absolute;right:-10px;top:118px;display:flex}.edges i{width:26px;height:132px;border-radius:16px;display:block;margin-left:-9px;cursor:pointer}
+.spend{background:#1c262a;border-radius:24px;padding:20px;margin-top:28px;display:flex;justify-content:space-between;align-items:center}
+.stack{display:flex}.stack span{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:900;border:3px solid #1c262a;margin-left:-10px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#111;border-radius:32px 32px 0 0;padding:24px 22px 104px;min-height:300px;animation:up .4s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee;cursor:pointer}
+.dot{width:42px;height:42px;border-radius:50%;background:#111;color:#fff;display:inline-grid;place-items:center;font-weight:900;margin-right:12px;vertical-align:middle}
+.nav{position:absolute;left:54px;right:54px;bottom:22px;background:#111;border-radius:99px;padding:8px;display:flex;justify-content:space-around;z-index:5;box-shadow:0 16px 34px rgba(0,0,0,.3)}
+.nav button{border:0;background:transparent;color:#fff;font-size:21px;padding:11px 24px;border-radius:99px;cursor:pointer}
+.nav button.on{background:#fff;color:#111}
+h1{font-size:34px;letter-spacing:-1px;margin:8px 0}
+.card{border-radius:26px;padding:22px;height:150px;color:#111;margin:16px 0;position:relative}
+.acts{position:absolute;left:20px;bottom:18px;display:flex;gap:10px}.acts button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.16);font-size:17px;cursor:pointer}
+.toggle{position:absolute;right:20px;bottom:22px;width:48px;height:28px;border-radius:99px;border:0;background:rgba(0,0,0,.28);cursor:pointer}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on:after{left:23px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 12px;text-align:center;margin-top:30px}
+.person{cursor:pointer}.person .ava{width:72px;height:72px;font-size:24px;margin:auto}.person b{display:block;margin-top:9px}
+.tabs{display:flex;justify-content:center;gap:10px;align-items:center}
+.amount{text-align:center;margin-top:64px}.amount h2{font-size:64px;letter-spacing:-2.5px;margin:10px 0}
+.ops{display:flex;justify-content:center;gap:44px;font-size:27px;margin:34px 0 18px}.ops button{border:0;background:none;font-size:27px;cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.keys button{background:#f4f4f4;border:0;border-radius:99px;padding:19px;font-size:22px;font-weight:650;cursor:pointer}.keys button:active{background:#e4e4e4}
+.swipe{margin:26px auto 4px;width:220px;text-align:center;cursor:pointer;user-select:none;touch-action:none}
+.swipe .arr{width:58px;height:58px;border-radius:50%;background:#f0f0f0;display:grid;place-items:center;font-size:26px;margin:auto;transition:transform .15s}
+.err{color:#dc2626;text-align:center;min-height:22px;font-weight:650}
+.success{background:#22c55e;color:#fff;text-align:center;cursor:pointer}
+.success h2{font-size:56px;letter-spacing:-2px;margin-top:230px}
+.check{font-size:64px;font-weight:250}
+.toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);background:#111;color:#fff;padding:12px 18px;border-radius:99px;z-index:9;font-weight:700;white-space:nowrap}
+input{width:100%;padding:16px;border:1px solid #ddd;border-radius:16px;font-size:16px;margin:8px 0 14px;color:#111;background:#fff}
+label{font-weight:700;font-size:14px}
+</style><style>
+/* Home scrollable, not squeezed */
+.screen{padding:30px 24px 130px;scrollbar-width:none}.screen::-webkit-scrollbar{display:none}
+.bal{font-size:58px;margin:10px 0 24px}
+.pill{padding:16px 28px;font-size:16px}
+.spend{padding:26px;margin-top:40px;border-radius:28px}
+.sheet{position:relative;left:auto;right:auto;bottom:auto;margin:34px -24px -130px;padding:30px 24px 150px;min-height:520px}
+.row{padding:20px 0}
+.edges{top:150px}.edges i{height:150px}
+</style><style>
+/* Floating menu + proper icons */
+.nav{left:34px;right:34px;bottom:26px;padding:7px;background:#0a0a0a;box-shadow:0 22px 44px rgba(0,0,0,.42)}
+.nav button{padding:12px 22px;display:grid;place-items:center}
+.nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bell svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pill svg{width:17px;height:17px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style><style>
+/* Home spacing + visible keypad numbers */
+.keys button{color:#111!important;background:#f1f1f1!important;font-family:Inter,system-ui,sans-serif!important}
+.ops button{color:#111!important}
+.light button{color:inherit}
+.bal{margin:14px 0 30px;line-height:1.05}
+.homeactions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+</style><style>
+body[data-theme=Red] .phone{background:linear-gradient(180deg,#02060E,#C50337)}
+body[data-theme=Blue] .phone{background:linear-gradient(180deg,#02060E,#0356C5)}
+body[data-theme='White and black'] .phone{background:#000}
+body[data-theme=Red] .spend,body[data-theme=Blue] .spend{background:rgba(255,255,255,.14)}
+.themecard{height:150px;border-radius:22px;padding:16px;color:#fff;text-align:left;border:3px solid transparent;cursor:pointer;font-weight:800}
+.themecard.on{border-color:#111;outline:3px solid #fff}
+</style><style>
+/* Theme buttons: gradient + white text */
+body[data-theme=Red]{--tg:#C50337}
+body[data-theme=Blue]{--tg:#0356C5}
+body[data-theme='White and black']{--tg:#000}
+.light .pill:not(.grey),.light button[style*="background:#111"]{background:var(--tg)!important;color:#fff!important}
+.light .pill.grey{background:var(--tg)!important;color:#fff!important;opacity:.92}
+.screen:not(.light):not(.success) .pill.white,.screen:not(.light) .pill.darkp{background:var(--tg)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)}
+.nav{background:var(--tg)!important}
+.keys button{background:var(--tg)!important;color:#fff!important}
+.swipe .arr{background:var(--tg)!important;color:#fff!important}
+</style><style>
+/* Full-screen responsive: fill any phone, no fixed 430x932 box */
+:root{--pad:clamp(16px,6vw,28px)}
+html,body{width:100%;height:100%;max-width:none;overflow:hidden}
+body{display:block;margin:0;min-height:100vh;min-height:100dvh;background:#000}
+.phone{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}
+.screen{width:100%;max-width:none;padding:calc(24px + env(safe-area-inset-top)) var(--pad) calc(124px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.sheet{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding-left:var(--pad);padding-right:var(--pad);min-height:min(520px,58dvh)}
+.bal{font-size:clamp(38px,13vw,62px);overflow-wrap:anywhere}
+.bal small{font-size:clamp(20px,6vw,28px)}
+h1{font-size:clamp(28px,8vw,38px)}
+.amount{margin-top:clamp(24px,8dvh,64px)}
+.amount h2{font-size:clamp(42px,15vw,68px);overflow-wrap:anywhere}
+.success h2{font-size:clamp(40px,13vw,58px);margin-top:clamp(70px,24dvh,230px)}
+.nav{left:50%;right:auto;transform:translateX(-50%);width:min(520px,calc(100vw - 40px));bottom:calc(18px + env(safe-area-inset-bottom))}
+.nav button{flex:1;padding-left:8px;padding-right:8px}
+.toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center;bottom:calc(96px + env(safe-area-inset-bottom))}
+.row{gap:12px}.row>span{min-width:0;overflow-wrap:anywhere}
+img{max-width:100%}
+.grid{gap:clamp(16px,4dvh,26px) 10px}
+.person .ava{width:clamp(56px,18vw,76px);height:clamp(56px,18vw,76px)}
+.keys button{padding:clamp(14px,4.5vw,19px) 8px}
+.ops{gap:clamp(26px,10vw,48px)}
+.swipe{width:min(240px,82vw)}
+.edges{top:clamp(110px,17dvh,150px)}
+@media (max-width:360px){
+ .screen{padding-left:14px;padding-right:14px}
+ .sheet{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}
+ .pill{padding:14px 18px;font-size:15px}
+ .spend{padding:18px;margin-top:24px}
+ .ava,.bell{width:42px;height:42px}
+ .keys{gap:8px}.keys button{font-size:19px}
+ .row{padding:16px 0}
+}
+@media (max-height:700px){
+ .screen{padding-top:calc(14px + env(safe-area-inset-top))}
+ .spend{margin-top:20px;padding:18px}
+ .bal{margin-bottom:18px}
+ .ops{margin:18px 0 12px}
+ .sheet{min-height:46dvh}
+}
+.bell{position:relative}.badge{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 5px}
+.banner{position:absolute;top:14px;left:16px;right:16px;z-index:20;background:#111;color:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4);cursor:pointer}
+.banner b{color:#4ade80}
+</style></head><body><div class="phone" id="app"></div>
+<script>
+let S={view:'welcome',balance:0,spending:0,mode:'Send',person:'',handle:'',acct:'',personEmail:'',dirResults:[],busy:false,expr:'',error:'',toast:'',
+people:[],
+txns:[],
+selTxn:0,selCard:0,notif:true,fingerprint:true,hideBal:false,requests:[],notifs:[],seenTxnIds:[],banner:'',pin:'',pinFor:'login',userPin:'',email:'',pass:'rocketa123',addAmt:'',myName:'',myUser:'',myLoc:'Oye Ekiti',myAcct:'',hasAcct:false,demo:false,pendingNewPin:'',suggestedAcct:'',myPhoto:'',qr:'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYwAAAGMAQMAAADz9wcJAAAABlBMVEUBIE////9sMysXAAABsUlEQVR42u2cQXLEIAwEVfkA//8lPyCbMkgDTg5GHHYr7dqDs3bnQE2NRoLE2tOrGggICMi7IeZX+bn33/P68XV/fekvtPpljy+Q/4xY19Isqi6/S2BleYFFBtnRWDexMsyw9kchs3iBRQY5oLH+qPa6icZADmrMK2N/ZPgYyOE8FnIyMTHyGEhSY9pX/vqhrwTJaew+0Iii6W1mPGWRQZ5rrK62NsX+FkrDx0AymV8HYtEIjGyGxkCyeUxCV+wX6JC/UCtBUhqbRq/jvveSc5uJxkA2ZxdXoRTLCk8bH/pKkFTmL5NxTQMN9zHyGEgm898HYjq+0BEHGgPZq5VNWstRJe/mhsZANmvlEJhWyYj960kMFhlkM/PHsTGfmLVlF4nMD5LKY9I5mqpuOaaIxkAymV9PX+gu0vwNiwyyWyvdxEzOK9Z1fIHGQPYyv1+eykJj0nWSx0A2fUyCvUtLUxl5DORArWxtHcbKdjk+BnIg89s62P/b5VhkkJzGzKapxfUOe+IgR30sdDUfkaWvBDmTx9S4lnjGfAzkRF85Dflvf8OLxkD2NMZ/oQEBAflk5BtU8zPYeC0P1wAAAABJRU5ErkJggg==',bill:'Airtime',billAmt:0,saveAmt:0,pot:0,potTarget:100000,ajo:2000,ajoPaid:false,phone:'0903 806 4482',address:'Oye Ekiti, Ekiti State',bank:'OPay',verified:'',bankDest:'',otherSessions:2,sound:true,receiptImg:'',theme:'White and black',lang:'English',voice:true,scheduled:[],splitEach:0,tier:2,bvn:'',nin:'',sentToday:0,recvToday:0,bankOpen:false,bankQ:'',recTab:'all',
+cards:[]};
+const fmt=n=>'₦'+Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtAcct=()=>{let a=String(S.myAcct||'7642001922');return a.slice(0,4)+' '+a.slice(4,8)+' '+a.slice(8)};
+const fmt0=n=>'₦'+Number(n).toLocaleString('en-NG',{maximumFractionDigits:0});
+
+window.ROCKETA_SUPABASE_URL='https://YOUR_PROJECT.supabase.co';
+window.ROCKETA_SUPABASE_ANON_KEY='YOUR_SUPABASE_PUBLISHABLE_KEY';
+function track(event,data){try{
+ data=data||{};let clean={};for(let k in data){if(!/pass|pin|bvn|nin|code/i.test(k))clean[k]=data[k]}
+ let dev=localStorage.getItem('rocketa-device');if(!dev){dev='dev-'+Math.random().toString(36).slice(2,12);localStorage.setItem('rocketa-device',dev)}
+ let row={device_id:dev,email:(S&&S.email)||null,event:event,amount_ngn:clean.amount||null,metadata:clean,app_version:'2.6'};
+ let q=JSON.parse(localStorage.getItem('rocketa-track-queue')||'[]');q.push(row);localStorage.setItem('rocketa-track-queue',JSON.stringify(q.slice(-200)));
+ flushTrack();
+}catch(e){}}
+function flushTrack(){try{
+ if(!window.ROCKETA_SUPABASE_URL||!window.ROCKETA_SUPABASE_ANON_KEY)return;
+ let q=JSON.parse(localStorage.getItem('rocketa-track-queue')||'[]');if(!q.length)return;
+ fetch(window.ROCKETA_SUPABASE_URL+'/rest/v1/activity_events',{method:'POST',
+  headers:{'Content-Type':'application/json',apikey:window.ROCKETA_SUPABASE_ANON_KEY,Authorization:'Bearer '+window.ROCKETA_SUPABASE_ANON_KEY,Prefer:'return=minimal'},
+  body:JSON.stringify(q)}).then(r=>{if(r.ok)localStorage.setItem('rocketa-track-queue','[]')}).catch(()=>{});
+}catch(e){}}
+
+/* --- Supabase real auth + transfers --- */
+const SB=()=>window.ROCKETA_SUPABASE_URL, KEY=()=>window.ROCKETA_SUPABASE_ANON_KEY;
+let pendingPassword=''; // memory only, never persisted/tracked
+function getSession(){try{return JSON.parse(localStorage.getItem('rocketa-session')||'null')}catch(e){return null}}
+function setSession(d){if(d&&d.access_token){localStorage.setItem('rocketa-session',JSON.stringify({access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+(d.expires_in||3600)*1000,user:d.user||null}))}}
+async function sbFetch(path,opts){opts=opts||{};let ses=getSession();
+ let h={'Content-Type':'application/json',apikey:KEY()};if(opts.auth&&ses)h.Authorization='Bearer '+ses.access_token;else if(opts.bearer!==false)h.Authorization='Bearer '+KEY();
+ let r=await fetch(SB()+path,{method:opts.method||'GET',headers:Object.assign(h,opts.headers||{}),body:opts.body?JSON.stringify(opts.body):undefined});
+ let t=await r.text(),d=null;try{d=t?JSON.parse(t):null}catch(e){d={message:t}}
+ if(!r.ok)throw new Error((d&&(d.msg||d.message||d.error_description||d.error))||('Request failed ('+r.status+')'));
+ return d}
+async function refreshSession(){let ses=getSession();if(!ses||!ses.refresh_token)return false;
+ try{let d=await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:ses.refresh_token}});setSession(d);return true}catch(e){return false}}
+async function ensureSession(){let ses=getSession();if(!ses)return false;if(ses.expires_at&&Date.now()>ses.expires_at-60000)return refreshSession();return true}
+async function pinHashOf(pin){let data=new TextEncoder().encode('rocketa:'+(S.email||'').toLowerCase()+':'+pin);
+ try{let buf=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+ catch(e){let h=0;for(let c of new TextDecoder().decode(data))h=(h*31+c.charCodeAt(0))>>>0;return 'h'+h}}
+function clearAccountState(){let theme=S.theme,lang=S.lang,sound=S.sound,voice=S.voice;
+ Object.assign(S,{balance:0,spending:0,people:[],txns:[],cards:[],notifs:[],seenTxnIds:[],banner:'',requests:[],pending:[],scheduled:[],pot:0,ajoPaid:false,sentToday:0,recvToday:0,myName:'',myUser:'',myAcct:'',hasAcct:false,myPhoto:'',pinHash:'',userPin:'',pendingNewPin:'',demo:false,person:'',personEmail:'',personAcct:'',handle:'',dirResults:[],receiptImg:'',theme:theme,lang:lang,sound:sound,voice:voice});
+ firstSyncDone=false;
+ try{localStorage.removeItem('rocketa-pinhash');localStorage.removeItem('rocketa-pinhash-email')}catch(e){}}
+function doLogout(){try{localStorage.removeItem('rocketa-session')}catch(e){}clearAccountState();S.email='';S.pin='';S.error='';HIST=[];S.view='welcome';render()}
+function switchAccount(){doLogout();S.view='signin';render()}
+async function setUserPin(pin){S.userPin=pin;S.pinHash=await pinHashOf(pin);
+ try{localStorage.setItem('rocketa-pinhash',S.pinHash);localStorage.setItem('rocketa-pinhash-email',(S.email||'').toLowerCase())}catch(e){}
+ try{if(getSession())await sbFetch('/auth/v1/user',{method:'PUT',auth:true,body:{data:{pin_hash:S.pinHash}}})}catch(e){}}
+async function loadPinFromSession(d){let md=(d&&d.user&&d.user.user_metadata)||(getSession()&&getSession().user&&getSession().user.user_metadata)||{};
+ if(md.pin_hash){S.pinHash=md.pin_hash;try{localStorage.setItem('rocketa-pinhash',S.pinHash);localStorage.setItem('rocketa-pinhash-email',(S.email||'').toLowerCase())}catch(e){}return true}
+ /* No server PIN: only trust local hash if it belongs to THIS email. Never inherit previous account's PIN. */
+ try{let owner=(localStorage.getItem('rocketa-pinhash-email')||'').toLowerCase();
+  if(owner&&owner===(S.email||'').toLowerCase()&&localStorage.getItem('rocketa-pinhash')){S.pinHash=localStorage.getItem('rocketa-pinhash');return true}
+  localStorage.removeItem('rocketa-pinhash');localStorage.removeItem('rocketa-pinhash-email')}catch(e){}
+ S.pinHash='';return false}
+async function checkPin(pin){if(S.pinHash)return (await pinHashOf(pin))===S.pinHash;if(S.demo)return pin==='1234';return false}
+function routeAfterPin(){S.pin='';S.error='';HIST=[];
+ if(getSession()&&!S.hasAcct){if(!S.suggestedAcct)S.suggestedAcct='80'+String(Math.floor(10000000+Math.random()*90000000));S.view='createacct';render();return}
+ S.view='home';render()}
+async function changePin(){let c=document.getElementById('cp').value,n=document.getElementById('np').value,n2=document.getElementById('np2').value;
+ if(!(await checkPin(c))){S.error='Current PIN is wrong';render();return}
+ if(!/^\d{4}$/.test(n)){S.error='New PIN must be 4 digits';render();return}
+ if(n!==n2){S.error='New PINs do not match';render();return}
+ await setUserPin(n);S.error='';toast('PIN changed');go('security')}
+function recordRecipient(u){if(!u||!u.email)return;let e=[u.full_name||u.username||u.email,u.username||'@'+u.email.split('@')[0],(u.account_number||'0000').slice(-4),'#111111',u.email,u.account_number||'','sent'];
+ S.people=[e].concat((S.people||[]).filter(p=>p[6]=='sent'&&p[4]&&p[4].toLowerCase()!=u.email.toLowerCase()))}
+let syncing=false,firstSyncDone=false;
+function nativeNotify(title,body){try{if(window.RocketaNative&&RocketaNative.notify)RocketaNative.notify(title,body)}catch(e){}}
+function requestNotifPermission(){try{if(window.RocketaNative&&RocketaNative.requestPermission)RocketaNative.requestPermission()}catch(e){}}
+async function syncFromServer(opts){opts=opts||{};let ses=getSession();if(!ses||!ses.user)return false;
+ if(syncing)return false;syncing=true;
+ try{await ensureSession();ses=getSession();let uid=ses.user.id;
+  let prevBal=S.balance,prevKeys=new Set(S.seenTxnIds||[]);
+  let prof=await sbFetch('/rest/v1/profiles?id=eq.'+uid+'&select=*',{auth:true});
+  let wal=await sbFetch('/rest/v1/wallets?user_id=eq.'+uid+'&select=*',{auth:true});
+  let tx=await sbFetch('/rest/v1/transactions?or=(sender_id.eq.'+uid+',receiver_id.eq.'+uid+')&order=created_at.desc&limit=50&select=*',{auth:true});
+  if(prof&&prof[0]){S.myName=prof[0].full_name||S.myName;S.email=prof[0].email||S.email;S.myLoc=prof[0].location||S.myLoc;S.hasAcct=!!prof[0].account_number;S.myAcct=prof[0].account_number||'';if(prof[0].tier)S.tier=prof[0].tier;
+   if(prof[0].username)S.myUser=prof[0].username;
+   else{let derived='@'+((S.email||'').split('@')[0].toLowerCase().replace(/[^a-z0-9]/g,''));S.myUser=derived;
+    try{await sbFetch('/rest/v1/profiles?id=eq.'+uid,{method:'PATCH',auth:true,headers:{Prefer:'return=minimal'},body:{username:derived}})}catch(e){}}}
+  if(wal&&wal[0])S.balance=Number(wal[0].balance_ngn);
+  let newIncoming=[];
+  if(Array.isArray(tx)){
+   /* sender names for incoming */
+   let senderIds=[...new Set(tx.filter(t=>t.receiver_id===uid&&t.sender_id&&t.kind=='send').map(t=>t.sender_id))];
+   let senderNames={};
+   if(senderIds.length){try{let sp=await sbFetch('/rest/v1/profiles?id=in.('+senderIds.join(',')+')&select=id,full_name,username,email',{auth:true});
+    (sp||[]).forEach(u=>senderNames[u.id]=u.full_name||u.username||u.email)}catch(e){}}
+   S.txns=tx.length?tx.map(t=>{let out=t.sender_id===uid;let name=t.kind=='welcome_bonus'?'Rocketa welcome bonus':out?(t.note||'Sent on Rocketa'):(senderNames[t.sender_id]||t.note||'Received on Rocketa');return[name,new Date(t.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),(out?-1:1)*Number(t.amount_ngn)]}):[['Rocketa welcome bonus','Today',50000]];
+   if(!tx.length){S.cards=[];S.pot=0;S.scheduled=[];S.spending=0}
+   let keys=tx.map(t=>String(t.id||(t.created_at+'-'+t.amount_ngn+'-'+(t.sender_id||''))));
+   if(firstSyncDone||prevKeys.size){
+     tx.forEach((t,i)=>{if(t.receiver_id===uid&&t.kind=='send'&&!prevKeys.has(keys[i]))newIncoming.push({key:keys[i],amount:Number(t.amount_ngn),from:senderNames[t.sender_id]||'Rocketa user'})});
+   }
+   S.seenTxnIds=keys.slice(0,100);
+   let recvIds=[...new Set(tx.filter(t=>t.sender_id===uid&&t.receiver_id&&t.kind=='send').map(t=>t.receiver_id))];
+   let serverPeople=[];
+   if(recvIds.length){try{let pr=await sbFetch('/rest/v1/profiles?id=in.('+recvIds.join(',')+')&select=full_name,username,email,account_number',{auth:true});
+    serverPeople=(pr||[]).map(u=>[u.full_name||u.username||u.email,u.username||'@'+(u.email||'').split('@')[0],(u.account_number||'0000').slice(-4),'#111111',u.email,u.account_number||'','sent'])}catch(e){}}
+   let localSent=(S.people||[]).filter(p=>p[6]=='sent'&&p[4]);
+   S.people=serverPeople.concat(localSent.filter(p=>!serverPeople.some(q=>q[4]&&p[4]&&q[4].toLowerCase()==p[4].toLowerCase())));}
+  firstSyncDone=true;
+  let changed=(prevBal!==S.balance)||newIncoming.length>0;
+  if(newIncoming.length&&S.notif!==false){
+    newIncoming.forEach(n=>{let msg='You received '+fmt0(n.amount)+' from '+n.from;
+      if(!(S.notifs||[]).some(x=>x.key===n.key))S.notifs=[{key:n.key,text:msg,at:Date.now(),read:false}].concat(S.notifs||[]).slice(0,50);
+      S.banner=msg;nativeNotify('Rocketa · Money received',msg);
+      try{if(S.sound){let ctx=new (window.AudioContext||window.webkitAudioContext)();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.18)}}catch(e){}
+    });
+    setTimeout(()=>{if(S.banner){S.banner='';if(['home','notifications','recipients','profile','cards'].includes(S.view))render()}},6000);
+  }
+  if(changed&&opts.live&&['home','notifications','recipients','profile','cards'].includes(S.view))render();
+  else if(newIncoming.length&&opts.live)render();
+  return true}catch(e){return false}finally{syncing=false}}
+/* Live sync: poll every 5s while signed in + visible; also on focus/online/return */
+setInterval(()=>{if(getSession()&&document.visibilityState!=='hidden')syncFromServer({live:true})},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&getSession())syncFromServer({live:true})});
+window.addEventListener('focus',()=>{if(getSession())syncFromServer({live:true})});
+window.addEventListener('online',()=>{if(getSession())syncFromServer({live:true})});
+async function doSignup(){let name=document.getElementById('fn').value.trim(),e=document.getElementById('em2').value.trim().toLowerCase(),w=document.getElementById('pw2').value,n=document.getElementById('pn2').value;
+ if(!name||!e.includes('@')||w.length<6||!/^\d{4}$/.test(n)){S.error='Complete all fields. Password 6+ characters, PIN 4 digits.';render();return}
+ S.pendingName=name;S.pendingEmail=e;S.pendingPin=n;pendingPassword=w;S.busy=true;S.error='Sending confirmation link to your email…';render();
+ clearAccountState();S.email=e;S.pinHash=await pinHashOf(n);try{localStorage.setItem('rocketa-pinhash',S.pinHash);localStorage.setItem('rocketa-pinhash-email',e)}catch(err){}
+  try{let d=await sbFetch('/auth/v1/signup',{method:'POST',body:{email:e,password:w,data:{full_name:name,pin_hash:S.pinHash}}});
+  S.busy=false;S.error='';
+  if(d&&d.access_token){setSession(d);S.myName=name;S.email=e;S.userPin=n;await syncFromServer();S.suggestedAcct='80'+String(Math.floor(10000000+Math.random()*90000000));track('account_created',{});go('createacct');return}
+  track('account_created',{});go('verifyemail');
+ }catch(err){S.busy=false;S.error=err.message;render()}}
+async function doVerify(){let code=document.getElementById('vc').value.trim();
+ if(!/^\d{6}$/.test(code)){S.error='Enter the 6-digit code from your email.';render();return}
+ S.busy=true;S.error='Confirming…';render();
+ try{let d=await sbFetch('/auth/v1/verify',{method:'POST',body:{type:'signup',email:S.pendingEmail,token:code}});
+  setSession(d);S.busy=false;S.myName=S.pendingName||S.myName;S.email=S.pendingEmail;if(S.pendingPin){S.userPin=S.pendingPin;await setUserPin(S.pendingPin)}else await loadPinFromSession(d);S.error='';
+  await syncFromServer();S.suggestedAcct='80'+String(Math.floor(10000000+Math.random()*90000000));
+  track('email_confirmed',{});toast('Email confirmed');go('createacct');
+ }catch(err){S.busy=false;S.error='Wrong or expired code. Check your email and try again.';render()}}
+async function doConfirmed(){
+ if(!pendingPassword){S.error='Sign in with your email and password to continue.';S.view='signin';render();return}
+ S.busy=true;S.error='Checking confirmation…';render();
+ try{let d=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:S.pendingEmail,password:pendingPassword}});
+  setSession(d);pendingPassword='';S.busy=false;S.myName=S.pendingName||S.myName;S.email=S.pendingEmail;if(S.pendingPin){S.userPin=S.pendingPin;await setUserPin(S.pendingPin)}else await loadPinFromSession(d);S.error='';
+  await syncFromServer();S.suggestedAcct='80'+String(Math.floor(10000000+Math.random()*90000000));
+  track('email_confirmed',{});toast('Email confirmed');go('createacct');
+ }catch(err){S.busy=false;S.error=/confirm/i.test(err.message)?'Not confirmed yet. Tap the link in your email, then try again.':'Could not sign in. Check your email and password, then try again.';render()}}
+async function doResend(){try{await sbFetch('/auth/v1/resend',{method:'POST',body:{type:'signup',email:S.pendingEmail}});S.error='';render();toast('Confirmation email resent to '+S.pendingEmail)}catch(err){S.error=/rate|limit|too many/i.test(err.message)?'Email limit reached for now. Wait a while, then resend.':err.message;render()}}
+async function doSignin(){let e=document.getElementById('em').value.trim().toLowerCase(),w=document.getElementById('pw').value;
+ if(!e.includes('@')||!w){S.error='Enter your email and password';render();return}
+ S.busy=true;S.error='Signing in…';render();
+ try{let d=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:e,password:w}});
+  let prevEmail=(S.email||'').toLowerCase();setSession(d);S.busy=false;
+  if(prevEmail!==e)clearAccountState();
+  S.email=e;S.error='';let hasPin=await loadPinFromSession(d);await syncFromServer();S.pin='';
+  S.pinFor=hasPin?'login':'setpin';HIST=[];S.view='pin';render();
+ }catch(err){S.busy=false;
+  if(e=='omowilly@rocketa.app'&&w=='rocketa123'&&/fetch|network|failed/i.test(err.message)){clearAccountState();S.demo=true;S.email=e;S.myName='Williams Omobowale';S.hasAcct=true;S.error='';S.pin='';S.pinFor='login';go('pin');return}
+  S.error=/confirm/i.test(err.message)?'Confirm your email first. Tap the confirmation link in your inbox.':'Wrong email or password';render()}}
+async function createAccountNumber(){S.myAcct=S.suggestedAcct;S.hasAcct=true;S.people=[];S.cards=[];S.pot=0;S.scheduled=[];S.requests=[];S.pending=[];S.spending=0;S.sentToday=0;S.recvToday=50000;S.myPhoto='';S.pin='';S.pinFor='login';
+ if(getSession()){try{await ensureSession();await sbFetch('/rest/v1/profiles?id=eq.'+getSession().user.id,{method:'PATCH',auth:true,headers:{Prefer:'return=minimal'},body:{account_number:S.myAcct,username:S.myUser&&S.myUser.startsWith('@')?S.myUser:'@'+((S.email||'').split('@')[0].toLowerCase().replace(/[^a-z0-9]/g,''))}})}catch(e){/* column pending SQL update; stored locally + tracked */}
+  await syncFromServer();if(!S.txns.length)S.txns=[['Rocketa welcome bonus','Today',50000]];
+ }else{S.balance=50000;S.txns=[['Rocketa welcome bonus','Today',50000]]}
+ track('account_number_created',{account_last4:S.myAcct.slice(-4)});toast('Account created · ₦50,000 bonus added');go('pin')}
+async function searchDirectory(){let raw=(document.getElementById('dq')||{}).value||'';let q=raw.trim().replace(/^@/,'').toLowerCase();
+ if(q.length<2){S.error='Type a username, name or email to search';render();return}
+ S.busy=true;S.error='Searching Rocketa…';S.dirResults=[];render();
+ try{if(!(await ensureSession()))throw new Error('Sign in to your real Rocketa account first, then search.');
+  let pat=encodeURIComponent('*'+q+'*'),patAt=encodeURIComponent('*@'+q+'*');
+  let path='/rest/v1/profiles?select=full_name,username,email,account_number&or=(username.ilike.'+patAt+',username.ilike.'+pat+',email.ilike.'+pat+',full_name.ilike.'+pat+')&limit=10';
+  let d;try{d=await sbFetch(path,{auth:true})}
+  catch(e){d=await sbFetch('/rest/v1/profiles?select=full_name,username,email&or=(username.ilike.'+patAt+',email.ilike.'+pat+',full_name.ilike.'+pat+')&limit=10',{auth:true})}
+  S.dirResults=(d||[]).filter(u=>!u.email||u.email.toLowerCase()!==(S.email||'').toLowerCase());
+  S.busy=false;S.error=S.dirResults.length?'':'No Rocketa user found for "'+raw.trim()+'". Check the username, or they must create an account first.';render();
+ }catch(err){S.busy=false;S.error='Search failed: '+err.message;render()}}
+function addDirUser(i){let u=S.dirResults[i];if(!u)return;S.dirResults=[];S.mode='Send';selectPerson(u.full_name||u.username||u.email,u.username||'',(u.account_number||'').slice(-4),u.email,u.account_number||'')}
+
+async function verifyRecipient(){
+ if(!(await ensureSession()))throw new Error('Sign in to your real Rocketa account first.');
+ let q=null;
+ if(S.personAcct&&/^\d{10}$/.test(S.personAcct))q='/rest/v1/profiles?select=full_name,username,email,account_number&account_number=eq.'+encodeURIComponent(S.personAcct)+'&limit=1';
+ else if(S.personEmail)q='/rest/v1/profiles?select=full_name,username,email,account_number&email=eq.'+encodeURIComponent(S.personEmail.toLowerCase())+'&limit=1';
+ else if(S.handle){let h=S.handle.startsWith('@')?S.handle:'@'+S.handle;q='/rest/v1/profiles?select=full_name,username,email,account_number&or=(username.eq.'+encodeURIComponent(h)+',username.eq.'+encodeURIComponent(h.slice(1))+')&limit=1'}
+ if(!q)return null;
+ let d=await sbFetch(q,{auth:true});
+ if(!d||!d[0])return null;
+ let u=d[0];
+ if(u.email&&S.email&&u.email.toLowerCase()==S.email.toLowerCase())throw new Error('You cannot send to yourself.');
+ S.person=u.full_name||u.username||u.email;S.handle=u.username||S.handle;S.personEmail=u.email;S.personAcct=u.account_number||S.personAcct||'';S.acct=(u.account_number||S.acct||'').slice(-4);
+ return u}
+async function selectPerson(name,handle,acct,email,fullAcct){
+ S.person=name;S.handle=handle;S.acct=acct;S.personEmail=email||'';S.personAcct=fullAcct||'';S.bankDest='';S.expr='';S.error='Checking Rocketa account…';render();
+ try{let u=await verifyRecipient();
+  if(!u){S.error='This account is not on Rocketa';render();toast('This account is not on Rocketa');return}
+  S.error='';go('amount');
+ }catch(err){S.error=err.message;render()}}
+async function verifyRocketaAcct(){
+ let n=document.getElementById('racct').value.replace(/\D/g,'');
+ if(!/^\d{10}$/.test(n)){S.error='Enter a valid 10-digit Rocketa account number';S.verifiedRocketa='';render();return}
+ S.personAcct=n;S.personEmail='';S.handle='';S.bankDest='';S.error='Checking Rocketa account…';render();
+ try{let u=await verifyRecipient();
+  if(!u){S.verifiedRocketa='';S.error='This account is not on Rocketa';render();return}
+  S.verifiedRocketa=u.full_name||u.username||u.email;S.error='';render();
+ }catch(err){S.verifiedRocketa='';S.error=err.message;render()}}
+function continueRocketaAcct(){
+ if(!S.verifiedRocketa||!/^\d{10}$/.test(S.personAcct||'')){S.error='Verify the Rocketa account first';render();return}
+ S.mode='Send';S.expr='';S.bankDest='';go('amount')}
+async function addRecipient(){
+ let n=document.getElementById('n').value.trim(),em=document.getElementById('re').value.trim().toLowerCase(),u=document.getElementById('u').value.trim(),a=document.getElementById('a').value.replace(/\D/g,'');
+ if(!n||!em.includes('@')){S.error='Enter a name and their Rocketa email';render();return}
+ S.person=n;S.personEmail=em;S.personAcct=/^\d{10}$/.test(a)?a:'';S.handle=u;S.error='Checking Rocketa account…';render();
+ try{let prof=await verifyRecipient();
+  if(!prof){S.error='This account is not on Rocketa';render();return}
+  S.error='';S.mode='Send';go('amount');
+ }catch(err){S.error=err.message;render()}}
+async function doTransfer(a){S.busy=true;render();
+ try{if(S.bankDest)throw new Error('Transfers to other banks are not available currently');
+  let u=await verifyRecipient();
+  if(!u)throw new Error('This account is not on Rocketa');
+  if(S.personAcct&&/^\d{10}$/.test(S.personAcct))await sbFetch('/rest/v1/rpc/transfer_by_account',{method:'POST',auth:true,body:{p_account_number:S.personAcct,p_amount:a,p_note:'To '+S.person}});
+  else await sbFetch('/rest/v1/rpc/transfer',{method:'POST',auth:true,body:{p_receiver_email:S.personEmail,p_amount:a,p_note:'To '+S.person}});
+  track('send',{amount:a,to:S.person});recordRecipient(u);await syncFromServer();S.spending+=a;S.sentToday+=a;S.busy=false;S.returnTo='home';HIST=[];S.view='success';render();
+ }catch(err){S.busy=false;S.pin='';S.error=err.message;HIST=[];S.view='amount';render()}}
+
+let HIST=[];
+const themeGrad=()=>S.theme=='Red'?'linear-gradient(180deg,#02060E,#C50337)':S.theme=='Blue'?'linear-gradient(180deg,#02060E,#0356C5)':'linear-gradient(180deg,#ffffff,#000000)';
+const themePicker=()=>`<div style="margin:34px 0 8px;text-align:center"><p class="muted" style="font-weight:700;font-size:13px;margin:0 0 12px">Theme</p><div style="display:flex;justify-content:center;gap:18px">${[['White and black','linear-gradient(180deg,#fff,#000)','Black'],['Red','linear-gradient(180deg,#02060E,#C50337)','Red'],['Blue','linear-gradient(180deg,#02060E,#0356C5)','Blue']].map(t=>`<span style="text-align:center"><button aria-label="${t[0]} theme" style="width:44px;height:44px;border-radius:50%;background:${t[1]};border:3px solid ${S.theme==t[0]?'#111':'#ddd'};cursor:pointer;padding:0" onclick="S.theme='${t[0]}';track('theme_changed',{theme:'${t[0]}'});render();toast('${t[0]} theme saved')"></button><br><small style="font-weight:700">${t[2]}</small></span>`).join('')}</div></div>`;
+function go(v){let main=['home','cards','recipients','profile','welcome'];if(main.includes(v)){HIST=[]}else if(S.view!==v&&!main.includes(S.view)||S.view!==v){if(HIST[HIST.length-1]!==S.view)HIST.push(S.view)}S.view=v;S.error='';render()}
+function back(){if(S.view=='success'){HIST=[];S.view=S.returnTo||'home';render();return}let main=['home','cards','recipients','profile'];if(main.includes(S.view)){if(S.view!=='home'){S.view='home';HIST=[];render()}return}let prev=HIST.pop();while(prev===S.view||['pin','amount','success'].includes(prev))prev=HIST.pop();S.view=prev||'home';S.error='';render()}
+function pic(name,c){let s=`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${c}'/><stop offset='1' stop-color='#111827'/></linearGradient></defs><rect width='160' height='160' fill='url(#g)'/><circle cx='80' cy='62' r='30' fill='#f2c9a0'/><path d='M50 62a30 30 0 0 1 60 0l-4-24a34 22 0 0 0-52 0z' fill='#1f2937'/><path d='M22 160c6-34 30-50 58-50s52 16 58 50z' fill='#f8fafc'/><text x='80' y='150' font-family='Arial' font-size='20' font-weight='700' text-anchor='middle' fill='#111'>${name[0]}</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)}
+function copyText(t,msg){try{navigator.clipboard.writeText(t)}catch(e){}toast(msg)}
+function shareText(t,msg){if(navigator.share){navigator.share({title:'Rocketa',text:t}).catch(()=>{})}else copyText(t,msg)}
+let AC=null;function clickSound(){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let o=AC.createOscillator(),g=AC.createGain();o.frequency.value=720;g.gain.setValueAtTime(.06,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.07);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.08)}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('button,.row,.person'))clickSound()},true);
+const BANKS=[["OPay", "#00b578", "O", "opayweb.com"], ["PalmPay", "#6c2bd9", "P", "palmpay.com"], ["Kuda", "#40196d", "K", "kuda.com"], ["Moniepoint", "#0357ee", "M", "moniepoint.com"], ["Access Bank", "#f26522", "A", "accessbankplc.com"], ["Alpha Morgan Bank", "#0b3d5c", "AM", "alphamorganbank.com"], ["Citibank Nigeria", "#2557d6", "C", "citibank.com.ng"], ["Ecobank Nigeria", "#0057a8", "E", "ecobank.com"], ["Fidelity Bank", "#1b4f9c", "F", "fidelitybank.ng"], ["First Bank", "#003366", "FB", "firstbanknigeria.com"], ["FCMB", "#5b2d8e", "FC", "fcmb.com"], ["Globus Bank", "#0a7a42", "G", "globusbank.com"], ["Greenwich Bank", "#006341", "GW", "greenwichbank.com.ng"], ["GTBank", "#e87722", "GT", "gtbank.com"], ["Keystone Bank", "#7ac142", "KB", "keystonebankng.com"], ["Nova Commercial Bank", "#111827", "N", "novabank.ng"], ["Optimus Bank", "#0f766e", "OB", "optimusbank.com"], ["Parallex Bank", "#7c3aed", "PX", "parallexbank.com"], ["Parthian Bank", "#b45309", "PB", "parthianbank.com"], ["Polaris Bank", "#d62828", "PB", "polarisbanklimited.com"], ["Premium Trust Bank", "#14532d", "PT", "premiumtrustbank.com"], ["Providus Bank", "#f59e0b", "PR", "providusbank.com"], ["Signature Bank", "#334155", "SB", "signaturebankng.com"], ["Stanbic IBTC Bank", "#0033a0", "SI", "stanbicibtcbank.com"], ["Standard Chartered Nigeria", "#0072aa", "SC", "sc.com"], ["Sterling Bank", "#c8102e", "ST", "sterling.ng"], ["SunTrust Bank", "#f97316", "SU", "suntrustng.com"], ["Tatum Bank", "#0e7490", "TB", "tatumbank.com"], ["Titan Trust Bank", "#1e3a8a", "TT", "titantrustbank.com"], ["Union Bank", "#005dab", "UB", "unionbankng.com"], ["UBA", "#d22630", "UBA", "ubagroup.com"], ["Unity Bank", "#007a3d", "UN", "unitybankng.com"], ["Wema Bank", "#7b2d8b", "W", "wemabank.com"], ["Zenith Bank", "#e31837", "Z", "zenithbank.com"], ["Coronation Merchant Bank", "#7f1d1d", "CM", "coronationmb.com"], ["FSDH Merchant Bank", "#164e63", "FS", "fsdhgroup.com"], ["Quest Merchant Bank", "#365314", "Q", "questmerchantbank.com"], ["Rand Merchant Bank", "#0f766e", "RM", "rmb.com.ng"], ["Alternative Bank", "#065f46", "AB", "altbank.ng"], ["Jaiz Bank", "#047857", "J", "jaizbankplc.com"], ["Lotus Bank", "#15803d", "L", "lotusbank.com"], ["Mint Microfinance Bank", "#0d9488", "MM", "mintmfb.com"], ["Summit Bank", "#166534", "SB", "summitbank.ng"], ["TAJ Bank", "#14532d", "TAJ", "tajbank.com"], ["9 PSB", "#111827", "9", "9psb.com.ng"], ["Hope PSB", "#b91c1c", "H", "hopepsb.com"], ["MoMo PSB", "#facc15", "MM", "momo.africa"], ["Moneymaster PSB", "#1d4ed8", "MM", "moneymasterpsb.com"], ["SmartCash PSB", "#dc2626", "SC", "smartcashpsb.com"]];
+function bankLogo(n){let b=BANKS.find(x=>x[0]==n)||BANKS[0];return `<span style="position:relative;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:${b[1]};color:#fff;font-weight:900;font-size:12px;vertical-align:middle;margin-right:9px;overflow:hidden">${b[2]}<img src="https://www.google.com/s2/favicons?domain=${b[3]}&sz=64" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff" onerror="this.remove()"></span>`}
+function limit(){return S.tier>=3?5000000:500000}
+function toast(t){S.toast=t;render();setTimeout(()=>{S.toast='';render()},2200)}
+function nav(){if(['amount','success','add','welcome','signin','signup','pin','addmoney'].includes(S.view))return'';
+return `<div class="nav"><button class="${S.view=='recipients'?'on':''}" onclick="go('recipients')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></button><button class="${S.view=='home'?'on':''}" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/></svg></button><button class="${S.view=='cards'?'on':''}" onclick="go('cards')"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/></svg></button><button class="${S.view=='profile'?'on':''}" onclick="go('profile')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>`}
+function amountVal(){try{if(!S.expr)return 0;let v=Function('return ('+S.expr.replace(/×/g,'*').replace(/÷/g,'/')+')')();return isFinite(v)?v:0}catch(e){return 0}}
+function key(k){if(k=='⌫')S.expr=S.expr.slice(0,-1);else S.expr+=k;S.error='';render()}
+async function confirmPay(){let a=amountVal();
+if(!a||a<=0){S.error='Enter an amount';render();return}
+if(S.mode=='Send'&&a>S.balance){S.error='Insufficient balance';render();return}
+if(S.mode=='Send'&&S.sentToday+a>limit()){S.error='Daily limit '+fmt0(limit())+'. Upgrade KYC to send more.';render();return}
+if(S.bankDest){S.error='Transfers to other banks are not available currently';render();toast('Transfers to other banks are not available currently');return}
+S.error='Checking Rocketa account…';render();
+try{let u=await verifyRecipient();if(!u){S.error='This account is not on Rocketa';render();toast('This account is not on Rocketa');return}}catch(err){S.error=err.message;render();return}
+S.error='';
+if(S.mode=='Send'){S.pin='';S.pinFor='pay';go('pin');return}
+track('request',{amount:a,to:S.person});S.txns.unshift([S.person,'Request sent',a]);S.requests.unshift([S.person,a,'Pending']);S.returnTo='home';HIST=[];S.view='success';render()}
+async function pinKey(k){if(k=='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<4)S.pin+=k;
+let d=document.getElementById('pindots');if(d)d.textContent='●'.repeat(S.pin.length)+'○'.repeat(4-S.pin.length);
+if(S.pin.length==4){
+if(S.pinFor=='setpin'){S.pendingNewPin=S.pin;S.pin='';S.error='';S.pinFor='setpin2';render();return}
+if(S.pinFor=='setpin2'){if(S.pin!==S.pendingNewPin){S.pendingNewPin='';S.pin='';S.pinFor='setpin';S.error='PINs did not match. Set your PIN again.';render();return}
+ await setUserPin(S.pin);S.pendingNewPin='';toast('PIN set');routeAfterPin();return}
+if(!(await checkPin(S.pin))){S.error='Wrong PIN';S.pin='';let e=document.getElementById('pinerr');if(e)e.textContent='Wrong PIN';if(d)d.textContent='○○○○';return}
+if(S.pinFor=='pay'){let a=amountVal();if(S.bankDest){S.pin='';S.error='Transfers to other banks are not available currently';HIST=[];S.view='amount';render();return}doTransfer(a);return}
+if(S.pinFor=='bill'){track('bill_paid',{amount:S.billAmt,bill:S.bill});S.balance-=S.billAmt;S.spending+=S.billAmt;S.sentToday+=S.billAmt;S.txns.unshift([S.bill,'Just now',-S.billAmt]);S.person=S.bill;S.expr=String(S.billAmt);S.returnTo='home';HIST=[];S.view='success';render();return}
+if(S.pinFor=='save'){track('savings',{amount:S.saveAmt});S.balance-=S.saveAmt;S.pot+=S.saveAmt;S.txns.unshift(['Savings pot','Just now',-S.saveAmt]);HIST=[];S.view='savings';render();toast('Saved '+fmt0(S.saveAmt));return}
+if(S.pinFor=='ajo'){track('savings',{amount:S.ajo,kind:'ajo'});S.balance-=S.ajo;S.ajoPaid=true;S.txns.unshift(['Friends ajo','Just now',-S.ajo]);HIST=[];S.view='savings';render();toast('Ajo contribution paid');return}
+track('sign_in',{});routeAfterPin();return}}
+let V={
+home:()=>`<div class="screen"><div class="top"><span class="ava" onclick="go('profile')"><img src="${S.myPhoto||pic('Omowilly','#111111')}" alt="Profile"></span><button class="bell" onclick="go('notifications')">${(S.notifs||[]).filter(n=>!n.read).length?`<span class="badge">${(S.notifs||[]).filter(n=>!n.read).length}</span>`:''}<svg viewBox="0 0 24 24"><path d="M18 16H6c1.2-1.6 2-3 2-6a4 4 0 0 1 8 0c0 3 .8 4.4 2 6z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></svg></button></div>
+<div class="edges"><i style="background:${themeGrad()}" onclick="go('cards')"></i><i style="background:${themeGrad()};opacity:.75" onclick="go('cards')"></i><i style="background:${themeGrad()};opacity:.5" onclick="go('cards')"></i></div>
+<p class="muted" style="margin-top:42px">Total balance</p><div class="bal" onclick="S.hideBal=!S.hideBal;render()" style="cursor:pointer">${S.hideBal?'₦••••••':`₦${Math.floor(S.balance).toLocaleString()}<small>.${String(Math.round(S.balance%1*100)).padStart(2,'0')}</small>`}</div>
+<div class="homeactions"><button class="pill white" onclick="S.mode='Send';go('recipients')"><svg viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg> Send</button> <button class="pill darkp" onclick="S.mode='Request';go('recipients')"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg> Request</button> <button class="pill darkp" onclick="go('addmoney')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Add money</button></div>
+<div class="homeactions" style="margin-top:14px"><button class="pill darkp" onclick="go('bills')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg> Bills</button><button class="pill darkp" onclick="go('qr')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M13 13h3v3h-3zM20 13v.1M13 20h.1M17 17h3v3h-3z"/></svg> QR</button><button class="pill darkp" onclick="go('savings')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M15 9.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.2 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.4-.5-3-1.5"/></svg> Savings</button></div>
+<div class="spend" onclick="go('cards')" style="cursor:pointer"><span><span class="muted">Spending</span><br><b style="font-size:22px">${fmt0(S.spending)}</b></span><span class="stack">${S.people.slice(0,3).map(p=>`<span>${(p[0]||'?')[0]}</span>`).join('')}</span></div>
+<div class="sheet"><b style="font-size:19px">Transactions</b>${S.txns.map((t,i)=>`<div class="row" onclick="S.selTxn=${i};go('txn')"><span><span class="dot"><svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>${t[0]}</b><br><span class="muted" style="margin-left:54px">${t[1]}</span></span><b style="color:${t[2]>0?'#16a34a':'#111'}">${t[2]>0?'+':'-'}${fmt0(Math.abs(t[2]))}</b></div>`).join('')}</div></div>`,
+cards:()=>`<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1>Cards</h1><button class="pill white" onclick="S.cards.unshift(['theme',String(Math.floor(1000+Math.random()*9000)),true]);render();toast('Card ordered')">Order a card</button></div>
+${S.cards.map((c,i)=>`<div class="card" style="background:${themeGrad()};color:#fff"><b>Digital card</b><span style="float:right">•••• ${c[1]}</span><div class="acts"><button onclick="S.cards[${i}][2]=false;render()">❄</button><button onclick="S.selCard=${i};go('carddetail')">▭</button><button onclick="S.selCard=${i};go('carddetail')">⚙</button></div><button class="toggle ${c[2]?'on':''}" onclick="S.cards[${i}][2]=!S.cards[${i}][2];render()"></button></div>`).join('')}</div>`,
+recipients:()=>`<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1>Recipients</h1><button class="pill white" onclick="go('add')">Add</button></div>
+${S.error?`<div class="err" style="color:#fca5a5;text-align:center">${S.error}</div>`:''}${S.people.length?'':'<p class="muted" style="text-align:center;margin:44px 0">No recipients yet. People you send money to will appear here.</p>'}<div class="grid">${S.people.map(p=>`<div class="person" onclick="selectPerson('${p[0]}','${p[1]}','${p[2]}','${p[4]||''}','${p[5]||''}')"><span class="ava"><img src="${pic(p[0],p[3])}" alt="${p[0]}"></span><b>${p[0]}</b><span class="muted">${p[1]}</span></div>`).join('')}</div>
+<div class="sheet" style="min-height:420px">
+<button class="pill" style="background:#111;color:#fff" onclick="S.verifiedRocketa='';S.personAcct='';S.error='';go('rocketaacct')">Send to Rocketa account number</button> <button class="pill grey" onclick="go('bank')">Send to bank</button>
+<div style="display:flex;gap:10px;margin:18px 0 6px;flex-wrap:wrap;max-width:100%">
+<button class="pill ${S.recTab=='all'?'':'grey'}" style="${S.recTab=='all'?'background:#111;color:#fff':''}" onclick="S.recTab='all';render()">All</button>
+<button class="pill ${S.recTab=='mine'?'':'grey'}" style="${S.recTab=='mine'?'background:#111;color:#fff':''}" onclick="S.recTab='mine';render()">My accounts</button></div>
+${S.recTab=='all'
+?S.people.map(p=>`<div class="row" onclick="selectPerson('${p[0]}','${p[1]}','${p[2]}','${p[4]||''}','${p[5]||''}')"><span><img src="${pic(p[0],p[3])}" style="width:42px;height:42px;border-radius:50%;vertical-align:middle;margin-right:12px"><b>${p[0]}</b><br><span class="muted" style="margin-left:54px">${p[1]} · Rocketa ···· ${p[2]}</span></span><span><button class="pill grey" style="padding:7px 12px" onclick="event.stopPropagation();S.people=S.people.filter(x=>x[0]!='${p[0]}');render();toast('Recipient removed')">Remove</button> ›</span></div>`).join('')
+:`<div class="row" onclick="S.error='Transfers to other banks are not available currently';render();toast('Transfers to other banks are not available currently')"><span>${bankLogo('Kuda')}<b>Williams Omobowale</b><br><span class="muted" style="margin-left:45px">Kuda ···· 7727 · My account</span></span><span>›</span></div>
+<div class="row" onclick="go('account')"><span>${bankLogo('GTBank')}<b>Williams Omobowale</b><br><span class="muted" style="margin-left:45px">Rocketa · ${fmtAcct()} · ${fmt(S.balance)}</span></span><span>›</span></div>`}
+</div></div>`,
+add:()=>`<div class="screen light"><div class="top"><button class="pill grey" onclick="go('recipients')">←</button><h1 style="font-size:26px">Add recipient</h1><span></span></div>
+<label>Search Rocketa username or email</label><input id="dq" placeholder="@username or email"><button class="pill" style="background:#111;color:#fff;width:100%;padding:15px" onclick="searchDirectory()">Search Rocketa</button>
+${(S.dirResults||[]).map((u,i)=>`<div class="row" onclick="addDirUser(${i})"><span><b>${u.full_name||u.username||''}</b><br><span class="muted">${u.username||''} · ${u.email}</span></span><span>Send ›</span></div>`).join('')}
+<label>Name</label><input id="n" placeholder="Enter name"><label>Rocketa email</label><input id="re" type="email" placeholder="friend@example.com"><label>Username</label><input id="u" placeholder="@username"><label>Account ending</label><input id="a" placeholder="7642" maxlength="4">
+<div class="err">${S.error}</div><button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="addRecipient()">Continue to send</button></div>`,
+amount:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><div class="tabs" style="margin-top:14px"><button class="pill ${S.mode=='Send'?'grey':'white'}" onclick="S.mode='Send';render()">Send</button><button class="pill ${S.mode=='Request'?'grey':'white'}" onclick="S.mode='Request';render()">Request</button></div>
+<p class="muted" style="text-align:center;margin-top:18px">${S.person} · ${S.bankDest?S.bankDest+' · ':''}${S.acct} NGN⌄</p>
+<div class="amount"><h2>${fmt(amountVal())}</h2><div class="muted">Available ${fmt(S.balance)}</div></div>
+<div class="err">${S.error}</div>
+${amountVal()>0?`<div class="swipe" id="swipe" onclick="confirmPay()"><div class="arr" id="arr">→</div><p class="muted">Swipe or click to confirm</p></div>`:''}
+<div class="ops">${['+','−','×','÷'].map(o=>`<button onclick="key('${o=='−'?'-':o}')">${o}</button>`).join('')}</div>
+<div class="keys">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button onclick="key('${k}')">${k}</button>`).join('')}</div></div>`,
+profile:()=>`<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1 style="font-size:26px">Profile</h1><span style="width:46px"></span></div>
+<div style="text-align:center;margin:34px 0"><img src="${S.myPhoto||pic('Omowilly','#111111')}" style="width:104px;height:104px;border-radius:50%;object-fit:cover;cursor:pointer" onclick="go('editprofile')"><h2>${S.myName}</h2><p class="muted">${S.myUser} · ${S.myLoc}</p><button class="pill white" onclick="go('editprofile')">Edit profile</button></div>
+<div class="sheet" style="min-height:340px">${[['Account details','7642 NGN'],['Cards',S.cards.length+' digital cards'],['Settings','Theme, notifications, limits and more'],['Help','Chat with Rocketa'],['Log out','Sign out of Rocketa']].map(r=>`<div class="row" onclick="${r[0]=='Cards'?"go('cards')":r[0]=='Settings'?"go('settings')":r[0]=='Help'?"go('help')":r[0]=='Log out'?"doLogout()":"go('account')"}"><span><b>${r[0]}</b><br><span class="muted">${r[1]}</span></span><span>›</span></div>`).join('')}</div></div>`,
+
+notifications:()=>`<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1 style="font-size:26px">Notifications</h1><span style="width:46px"></span></div>
+<div class="sheet" style="min-height:480px">${(S.notifs||[]).length?(S.notifs||[]).map(n=>`<div class="row"><span><b>${n.read?'':'● '}Money received</b><br><span class="muted">${n.text} · ${new Date(n.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span></span></div>`).join('')+'<button class="pill grey" style="width:100%;padding:14px;margin:12px 0" onclick="S.notifs=(S.notifs||[]).map(n=>({...n,read:true}));render()">Mark all read</button>':'<div class="row"><span><b>No notifications yet</b><br><span class="muted">Money you receive will show here instantly.</span></span></div>'}${S.requests.length?S.requests.map(r=>`<div class="row"><span><b>${r[0]}</b><br><span class="muted">Request ${r[2].toLowerCase()}</span></span><b>${fmt0(r[1])}</b></div>`).join(''):''}
+<div class="row"><span><b>Rocketa</b><br><span class="muted">Your card is active</span></span></div>
+<div class="row"><span><b>Notifications</b><br><span class="muted">${S.notif?'On':'Off'}</span></span><button class="toggle ${S.notif?'on':''}" style="position:relative;right:auto;bottom:auto;background:#111" onclick="S.notif=!S.notif;render()"></button></div></div></div>`,
+txn:()=>{let t=S.txns[S.selTxn]||['Rocketa welcome bonus','Today',50000];return `<div class="screen light"><button class="pill grey" onclick="back()">← Back</button>
+<div style="text-align:center;margin:44px 0"><img src="${pic(t[0],'#111111')}" style="width:88px;height:88px;border-radius:50%"><h2>${t[0]}</h2><h1>${t[2]>0?'+':'-'}${fmt0(Math.abs(t[2]))}</h1><p class="muted">${t[1]} · Completed</p></div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="S.person='${t[0]}';S.personEmail='';S.personAcct='';S.handle='';S.bankDest='';S.mode='Send';S.expr='';go('amount')">Send again</button>
+<button class="pill grey" style="width:100%;padding:17px;margin-top:12px" onclick="shareText('Rocketa receipt: ${t[0]} ${t[2]>0?'+':'-'}${fmt0(Math.abs(t[2]))} · ${t[1]}','Receipt copied')">Share receipt</button><button class="pill" style="background:#111;color:#fff;width:100%;padding:17px;margin-top:12px" onclick="downloadReceipt('${t[0]}','${t[2]>0?'+':'-'}${fmt0(Math.abs(t[2]))}','${t[1]}')">Download receipt image</button><button class="pill grey" style="width:100%;padding:17px;margin-top:12px" onclick="downloadPDF('Rocketa receipt',['${t[0]}','${t[2]>0?'+':'-'}${fmt0(Math.abs(t[2]))}','${t[1]}','From '+S.myName,'Status Successful'])">Download receipt PDF</button></div>`},
+carddetail:()=>{let c=S.cards[S.selCard]||['theme','0000',false];return `<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1 style="font-size:26px">Card details</h1><span style="width:46px"></span></div>
+<div class="card" style="background:${c[0]};height:190px"><b>Rocketa</b><span style="float:right">Digital card</span><h2 style="letter-spacing:3px;margin-top:52px">•••• ${c[1]}</h2><span>${c[2]?'Active':'Frozen'}</span></div>
+<div class="sheet" style="min-height:360px">
+<div class="row"><span><b>Card active</b><br><span class="muted">${c[2]?'Payments allowed':'Frozen, payments blocked'}</span></span><button class="toggle ${c[2]?'on':''}" style="position:relative;right:auto;bottom:auto;background:#111" onclick="S.cards[S.selCard][2]=!S.cards[S.selCard][2];render()"></button></div>
+<div class="row" onclick="copyText('•••• ${c[1]}','Card number copied')"><span><b>Copy card number</b></span><span>›</span></div>
+<div class="row" onclick="go('cards')"><span><b>All cards</b></span><span>›</span></div></div></div>`},
+account:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Account details</h1>
+<div class="row"><span><b>Name</b><br><span class="muted">${S.myName}</span></span><span class="muted">Verified</span></div>
+<div class="row"><span><b>Account number</b><br><span class="muted">${fmtAcct()}</span></span><button class="pill grey" onclick="copyText(S.myAcct,'Account number copied')">Copy</button></div>
+<label>Phone number</label><input id="ap" value="${S.phone}">
+<label>Email</label><input id="ae" value="${S.email}">
+<label>Address</label><input id="aa" value="${S.address}">
+<div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="let ph=document.getElementById('ap').value.trim(),em=document.getElementById('ae').value.trim();if(ph.length<7||!em.includes('@')){S.error='Enter a valid phone and email';render();return}S.phone=ph;S.email=em.toLowerCase();S.address=document.getElementById('aa').value.trim();S.myLoc=S.address;toast('Account details saved');go('profile')">Save changes</button>
+<p class="muted" style="margin-top:18px">Name and account number are verified and cannot be changed in the app. Contact Help to correct them.</p></div>`,
+security:()=>`<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1 style="font-size:26px">Security</h1><span style="width:46px"></span></div>
+<div class="sheet" style="min-height:480px">
+<div class="row"><span><b>Fingerprint</b><br><span class="muted">${S.fingerprint?'On':'Off'}</span></span><button class="toggle ${S.fingerprint?'on':''}" style="position:relative;right:auto;bottom:auto;background:#111" onclick="S.fingerprint=!S.fingerprint;render()"></button></div>
+<div class="row" onclick="go('changepin')"><span><b>Change PIN</b></span><span>›</span></div>
+<div class="row" onclick="S.otherSessions=0;toast('All other sessions signed out')"><span><b>Sign out other devices</b><br><span class="muted">${S.otherSessions||0} other session(s) active</span></span><span>›</span></div></div></div>`,
+help:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1>Help</h1>
+<p class="muted">Tell us what happened.</p><input id="hm" placeholder="Type your message">
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="if(!document.getElementById('hm').value.trim()){toast('Type a message first');return}toast('Message sent');back()">Send message</button></div>`,
+
+welcome:()=>`<div class="screen"><div style="margin-top:clamp(36px,13dvh,120px)"><h1 style="font-size:clamp(40px,13vw,56px)">Rocketa</h1><p class="muted" style="font-size:18px;line-height:1.5">Send, request and pay<br>in Oye Ekiti.</p></div>
+
+<div style="margin-top:clamp(56px,27dvh,260px)"><button class="pill white" style="width:100%;padding:18px" onclick="go('signup')">Create account</button>
+<button class="pill darkp" style="width:100%;padding:18px;margin-top:12px" onclick="go('signin')">Sign in</button>${themePicker()}</div></div>`,
+signin:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:36px">Sign in</h1>
+<label>Email</label><input id="em" type="email" placeholder="you@example.com"><label>Password</label><input id="pw" type="password" placeholder="Password">
+<div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="doSignin()">Sign in</button>${themePicker()}</div>`,
+signup:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:36px">Create account</h1>
+<label>Full name</label><input id="fn" placeholder="Full name"><label>Email</label><input id="em2" type="email" placeholder="you@example.com">
+<label>Password</label><input id="pw2" type="password" placeholder="Create password"><label>4-digit PIN</label><input id="pn2" inputmode="numeric" maxlength="4" placeholder="Create your 4-digit PIN">
+<div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="doSignup()">Create account</button>${themePicker()}</div>`,
+verifyemail:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:36px">Confirm your email</h1>
+<p class="muted" style="line-height:1.6">We sent a confirmation link to <b style="color:#111">${S.pendingEmail||S.email}</b>.</p>
+<div style="background:#f7f7f7;border-radius:24px;padding:22px;margin:22px 0;line-height:1.9"><b>1.</b> Open your email inbox<br><b>2.</b> Tap the confirmation link in the Rocketa email<br><b>3.</b> Come back here and tap the button below</div>
+<div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="doConfirmed()">I have confirmed my email</button>
+<button class="pill grey" style="width:100%;padding:15px;margin-top:12px" onclick="doResend()">Resend confirmation email</button>
+${themePicker()}</div>`,
+createacct:()=>`<div class="screen light"><h1 style="margin-top:36px">Create your Rocketa account number</h1>
+<p class="muted" style="line-height:1.6">This is the number people will use to send money to you on Rocketa. Tap Create and your account goes live with your ₦50,000 welcome bonus.</p>
+<div style="text-align:center;background:#f7f7f7;border-radius:24px;padding:30px 16px;margin:26px 0">
+<p class="muted" style="font-weight:700;margin:0 0 10px">Suggested account number</p>
+<b style="font-size:34px;letter-spacing:2px">${S.suggestedAcct.slice(0,4)} ${S.suggestedAcct.slice(4,8)} ${S.suggestedAcct.slice(8)}</b>
+<br><button class="pill grey" style="margin-top:18px" onclick="S.suggestedAcct='80'+String(Math.floor(10000000+Math.random()*90000000));render()">Generate another</button></div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:18px" onclick="createAccountNumber()">Create account number</button>
+${themePicker()}</div>`,
+pin:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button>
+<div style="text-align:center;margin-top:70px"><h1>${S.pinFor=='pay'?'Confirm with PIN':S.pinFor=='setpin'?'Set your PIN':S.pinFor=='setpin2'?'Confirm your PIN':'Enter PIN'}</h1>
+<p class="muted">${S.pinFor=='pay'?fmt(amountVal())+' to '+S.person:S.pinFor=='bill'?fmt0(S.billAmt)+' · '+S.bill:S.pinFor=='save'?fmt0(S.saveAmt)+' to savings pot':S.pinFor=='ajo'?fmt0(S.ajo)+' ajo contribution':S.pinFor=='setpin'?'Choose a 4-digit PIN for this account':S.pinFor=='setpin2'?'Enter the same PIN again':'Welcome back'+(S.email?' · '+S.email:'')}</p>
+<div id="pindots" style="font-size:38px;letter-spacing:18px;margin:34px 0">${'●'.repeat(S.pin.length)}${'○'.repeat(4-S.pin.length)}</div>
+<div class="err" id="pinerr">${S.error}</div></div>
+<div class="keys">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button onclick="pinKey('${k}')">${k}</button>`:'<span></span>').join('')}</div>${S.pinFor=='login'||S.pinFor=='setpin'?`<div style="text-align:center;margin-top:26px"><button class="pill grey" onclick="switchAccount()">Use a different account</button></div>`:''}</div>`,
+addmoney:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:30px">Add money</h1>
+<div class="row" onclick="copyText(S.myAcct,'Account number copied')"><span><b>Bank transfer</b><br><span class="muted">Rocketa · ${fmtAcct()}</span></span><span>Copy</span></div>
+<label>Amount</label><input id="am" inputmode="numeric" placeholder="₦10,000">
+<div style="display:flex;gap:10px;overflow-x:auto;max-width:100%;padding-bottom:6px;scrollbar-width:none">${[1000,5000,10000,20000].map(a=>`<button class="pill grey" onclick="document.getElementById('am').value=${a}">${fmt0(a)}</button>`).join('')}</div>
+<div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px;margin-top:18px" onclick="let a=Number(document.getElementById('am').value);if(!a||a<=0){S.error='Enter an amount';render();return}if(S.recvToday+a>limit()){S.error='Daily receive limit '+fmt0(limit())+'. Upgrade KYC to add more.';render();return}if(S.balance+a>5000000){S.error='Maximum balance is ₦5,000,000';render();return}track('add_money',{amount:a});S.balance+=a;S.recvToday+=a;S.txns.unshift(['Add money','Just now',a]);toast(fmt0(a)+' added');go('home')">Add money</button></div>`,
+
+editprofile:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Edit profile</h1>
+<div style="text-align:center;margin:20px 0"><img id="prev" src="${S.myPhoto||pic('Omowilly','#111111')}" style="width:104px;height:104px;border-radius:50%;object-fit:cover">
+<label class="pill grey" style="display:inline-block;margin-top:14px;cursor:pointer">Change picture<input type="file" accept="image/*" style="display:none" onchange="let f=this.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{S.myPhoto=e.target.result;document.getElementById('prev').src=S.myPhoto};r.readAsDataURL(f)"></label></div>
+<label>Full name</label><input id="en" value="${S.myName}"><label>Username</label><input id="eu" value="${S.myUser}">
+<label>Location</label><input id="el" value="${S.myLoc}"><div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="let n=document.getElementById('en').value.trim(),u=document.getElementById('eu').value.trim();if(!n||!u){S.error='Name and username are required';render();return}S.myName=n;S.myUser=u.startsWith('@')?u:'@'+u;S.myLoc=document.getElementById('el').value.trim();try{if(getSession())sbFetch('/rest/v1/profiles?id=eq.'+getSession().user.id,{method:'PATCH',auth:true,headers:{Prefer:'return=minimal'},body:{full_name:S.myName,username:S.myUser,location:S.myLoc}}).catch(()=>toast('Username taken or could not save'))}catch(e){}toast('Profile saved');go('profile')">Save changes</button></div>`,
+
+bills:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Bills</h1>
+${['Airtime','Data','Electricity','Cable TV'].map(b=>`<div class="row" onclick="S.bill='${b}';render()"><span><b>${b}</b></span><span>${S.bill==b?'●':'○'}</span></div>`).join('')}
+<label>${S.bill=='Airtime'||S.bill=='Data'?'Phone number':S.bill=='Electricity'?'Meter number':'Smartcard number'}</label><input id="bn" placeholder="Enter number">
+<label>Amount</label><input id="ba" inputmode="numeric" placeholder="₦1,000"><div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="let a=Number(document.getElementById('ba').value);if(!document.getElementById('bn').value.trim()||!a||a<=0){S.error='Enter number and amount';render();return}if(a>S.balance){S.error='Insufficient balance';render();return}if(S.sentToday+a>limit()){S.error='Daily limit '+fmt0(limit())+'. Upgrade KYC to pay more.';render();return}S.billAmt=a;S.pin='';S.pinFor='bill';go('pin')">Pay ${S.bill}</button></div>`,
+qr:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">QR</h1>
+<div style="text-align:center"><img src="${S.qr}" style="width:240px;height:240px"><h2>${S.myName}</h2><p class="muted">${S.myUser} · Scan to pay me</p>
+<button class="pill grey" onclick="shareText('Pay me on Rocketa: '+S.myUser+' · ${fmtAcct()}','Payment details copied')">Share my QR</button></div>
+<div class="row" style="margin-top:28px" onclick="S.person='Mama Bisi Foods';S.personEmail='';S.personAcct='';S.handle='';S.bankDest='';S.mode='Send';S.expr='';go('amount')"><span><b>Scan to pay</b><br><span class="muted">Point camera at a Rocketa QR</span></span><span>›</span></div></div>`,
+savings:()=>`<div class="screen"><div class="top"><button class="bell" onclick="back()">←</button><h1 style="font-size:26px">Savings</h1><span style="width:46px"></span></div>
+<p class="muted" style="margin-top:36px">Hostel rent pot</p><div class="bal">${fmt0(S.pot)}</div><p class="muted">of ${fmt0(S.potTarget)} · ${Math.min(100,Math.round(S.pot/S.potTarget*100))}%</p>
+<div style="height:10px;background:#232d31;border-radius:99px"><div style="height:10px;width:${Math.min(100,S.pot/S.potTarget*100)}%;background:#111;border-radius:99px"></div></div>
+<div class="sheet" style="min-height:380px"><label>Save amount</label><input id="sa" inputmode="numeric" placeholder="₦5,000"><div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="let a=Number(document.getElementById('sa').value);if(!a||a<=0){S.error='Enter an amount';render();return}if(a>S.balance){S.error='Insufficient balance';render();return}if(S.pot+a>S.potTarget){S.error='That passes your pot target';render();return}S.saveAmt=a;S.pin='';S.pinFor='save';go('pin')">Save</button>
+<div class="row"><span><b>Friends ajo</b><br><span class="muted">${S.ajoPaid?'Paid this week':'₦2,000 due this week'}</span></span>
+${S.ajoPaid?'<b style="color:#16a34a">Paid</b>':`<button class="pill grey" onclick="if(S.ajo>S.balance){toast('Insufficient balance');return}S.pin='';S.pinFor='ajo';go('pin')">Pay ₦2,000</button>`}</div></div></div>`,
+
+rocketaacct:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Send to Rocketa</h1><p class="muted">Enter their 10-digit Rocketa account number. We check it exists on Rocketa before you continue.</p><label>Rocketa account number</label><input id="racct" inputmode="numeric" maxlength="10" placeholder="8012345678" value="${S.personAcct||''}"><div class="err">${S.error}</div>${S.verifiedRocketa?`<div class="row"><span><b>${S.verifiedRocketa}</b><br><span class="muted">Rocketa · ${S.personAcct}</span></span><b style="color:#16a34a">✓</b></div>`:''}<button class="pill grey" style="width:100%;padding:16px;margin-top:12px" onclick="verifyRocketaAcct()">Verify account</button><button class="pill" style="background:#111;color:#fff;width:100%;padding:17px;margin-top:12px;opacity:${S.verifiedRocketa?1:.45}" onclick="continueRocketaAcct()">Continue</button></div>`,
+bank:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Send to bank</h1>
+<label>Bank</label>
+<div style="position:relative;margin:8px 0 16px">
+<button class="pill grey" style="width:100%;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;color:#111" onclick="S.bankOpen=!S.bankOpen;render()"><span>${bankLogo(S.bank)} <b>${S.bank}</b></span><span>${S.bankOpen?'⌃':'⌄'}</span></button>
+${S.bankOpen?`<div style="border:1px solid #e5e5e5;border-radius:18px;margin-top:8px;background:#fff;box-shadow:0 18px 36px rgba(0,0,0,.14);overflow:hidden">
+<input id="banksearch" placeholder="Search bank" value="${S.bankQ}" oninput="S.bankQ=this.value;let q=this.value.toLowerCase();document.querySelectorAll('.bankrow').forEach(r=>r.style.display=r.dataset.name.includes(q)?'flex':'none')" style="margin:12px;width:calc(100% - 24px)">
+<div style="max-height:320px;overflow-y:auto">${BANKS.map(b=>`<div class="row bankrow" data-name="${b[0].toLowerCase()}" style="padding:13px 16px;display:${b[0].toLowerCase().includes(S.bankQ.toLowerCase())?'flex':'none'}" onclick="S.bank='${b[0]}';S.bankOpen=false;S.bankQ='';S.verified='';render()"><span>${bankLogo(b[0])} <b>${b[0]}</b></span>${S.bank==b[0]?'<b style="color:#16a34a">✓</b>':''}</div>`).join('')}</div></div>`:''}
+</div>
+<label>Account number</label><input id="ban" inputmode="numeric" maxlength="10" placeholder="10-digit account number">
+<div id="vname">${S.verified?`<div class="row"><span><b>${S.verified}</b><br><span class="muted">${S.bank} · verified</span></span><b style="color:#16a34a">✓</b></div>`:''}</div>
+<div class="err">${S.error}</div>
+<button class="pill grey" style="width:100%;padding:16px" onclick="S.error='Transfers to other banks are not available currently';render()">Verify account name</button>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px;margin-top:12px" onclick="S.error='Transfers to other banks are not available currently';render();toast('Transfers to other banks are not available currently')">Continue</button></div>`,
+changepin:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Change PIN</h1>
+<label>Current PIN</label><input id="cp" inputmode="numeric" maxlength="4" type="password" placeholder="Current PIN">
+<label>New PIN</label><input id="np" inputmode="numeric" maxlength="4" type="password" placeholder="New 4-digit PIN">
+<label>Confirm new PIN</label><input id="np2" inputmode="numeric" maxlength="4" type="password" placeholder="Confirm new PIN">
+<div class="err">${S.error}</div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px" onclick="changePin()">Change PIN</button></div>`,
+
+kyc:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Limits and KYC</h1>
+<div class="row"><span><b>Current level</b><br><span class="muted">Tier ${S.tier}</span></span><b>${fmt0(limit())} / day</b></div>
+<div class="row"><span><b>Sent today</b></span><b>${fmt0(S.sentToday)}</b></div>
+<div class="row"><span><b>Remaining today</b></span><b>${fmt0(Math.max(0,limit()-S.sentToday))}</b></div>
+<div class="row"><span><b>Received today</b></span><b>${fmt0(S.recvToday)}</b></div>
+<div class="row"><span><b>Maximum balance</b></span><b>₦5,000,000</b></div>
+<h2 style="margin-top:28px">Verify identity</h2>
+<div class="row"><span><b>Phone number</b><br><span class="muted">${S.phone}</span></span><b style="color:#16a34a">Verified ✓</b></div>
+<label>BVN (11 digits)</label><input id="bvn" inputmode="numeric" maxlength="11" placeholder="Enter BVN" value="${S.bvn}">
+<label>NIN (11 digits)</label><input id="nin" inputmode="numeric" maxlength="11" placeholder="Enter NIN" value="${S.nin}">
+<div class="err">${S.error}</div>
+${S.tier<3?`<button class="pill" style="background:#111;color:#fff;width:100%;padding:17px;margin-top:14px" onclick="let b=document.getElementById('bvn').value.trim(),n=document.getElementById('nin').value.trim();if(!/^\d{11}$/.test(b)||!/^\d{11}$/.test(n)){S.error='Enter a valid 11-digit BVN and NIN';render();return}S.bvn=b;S.nin=n;S.tier=3;S.error='';toast('Identity verified. Tier 3 active');render()">Verify and upgrade to Tier 3</button><p class="muted">Tier 3 raises your daily limit to ₦5,000,000.</p>`:`<div class="row"><span><b>BVN and NIN</b></span><b style="color:#16a34a">Verified ✓</b></div><p class="muted" style="margin-top:14px">You are on the highest level.</p>`}</div>`,
+statement:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Statement</h1>
+<div class="row"><span><b>${S.myName}</b><br><span class="muted">Rocketa · ${fmtAcct()}</span></span><b>${fmt(S.balance)}</b></div>
+${S.txns.map(t=>`<div class="row"><span><b>${t[0]}</b><br><span class="muted">${t[1]}</span></span><b style="color:${t[2]<0?'#111':'#16a34a'}">${t[2]<0?'-':'+'}${fmt0(Math.abs(t[2]))}</b></div>`).join('')}
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:16px;margin-top:16px" onclick="downloadPDF('Rocketa statement',[S.myName,'Rocketa '+fmtAcct(),'Balance '+fmt(S.balance)].concat(S.txns.map(t=>t[1]+'  '+t[0]+'  '+(t[2]<0?'-':'+')+fmt0(Math.abs(t[2])))))">Download statement PDF</button></div>`,
+scheduled:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Scheduled payments</h1>
+${S.scheduled.map((s,i)=>`<div class="row"><span><b>${s[0]}</b><br><span class="muted">${s[2]} · to ${s[3]}</span></span><span><b>${fmt0(s[1])}</b> <button class="pill grey" style="padding:7px 12px" onclick="S.scheduled.splice(${i},1);render();toast('Scheduled payment cancelled')">Cancel</button></span></div>`).join('')||'<p class="muted">No scheduled payments yet.</p>'}
+<label>Payment name</label><input id="scname" placeholder="Hostel rent">
+<label>Amount</label><input id="scamt" inputmode="numeric" placeholder="45000">
+<label>When</label><input id="scwhen" placeholder="Every month · 1st">
+<label>To</label><input id="scto" placeholder="Landlord">
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:16px;margin-top:14px" onclick="let n=document.getElementById('scname').value.trim(),a=+document.getElementById('scamt').value,w=document.getElementById('scwhen').value.trim(),t=document.getElementById('scto').value.trim();if(!n||!a||!w||!t){toast('Fill every field');return}S.scheduled.push([n,a,w,t]);render();toast('Payment scheduled')">Schedule payment</button></div>`,
+split:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Split bill</h1>
+<label>Total bill</label><input id="sptotal" inputmode="numeric" placeholder="18000">
+<label>People sharing (including you)</label><input id="sppeople" inputmode="numeric" placeholder="3">
+<div id="spresult"></div>
+<button class="pill" style="background:#111;color:#fff;width:100%;padding:16px;margin-top:14px" onclick="let total=+document.getElementById('sptotal').value,n=+document.getElementById('sppeople').value;if(!total||n<2){toast('Enter total and at least 2 people');return}let each=Math.ceil(total/n);S.splitEach=each;S.splitTotal=total;S.splitN=n;render()">Calculate split</button>
+${S.splitEach?`<div class="row"><span><b>Each person pays</b><br><span class="muted">${fmt0(S.splitTotal)} split ${S.splitN} ways</span></span><b>${fmt0(S.splitEach)}</b></div>
+<button class="pill grey" style="width:100%;padding:16px" onclick="S.pending.push(['Split bill',S.splitEach]);S.txns.unshift(['Split bill request',0,'Today']);toast('Split requests sent');go('notifications')">Send split requests</button>`:''}
+</div>`,
+receipt:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:24px">Receipt</h1>
+<img src="${S.receiptImg}" style="width:100%;border-radius:20px;border:1px solid #eee">
+<a href="${S.receiptImg}" download="rocketa-receipt.png" target="_blank" style="display:block;text-align:center;background:#111;color:#fff;padding:17px;border-radius:999px;margin-top:16px;font-weight:800;text-decoration:none">Save receipt image</a>
+<p class="muted" style="text-align:center">If Save does not start, press and hold the receipt image and choose Save image.</p></div>`,
+settings:()=>`<div class="screen light"><button class="pill grey" onclick="back()">← Back</button><h1 style="margin-top:28px">Settings</h1>
+${[['Notifications',S.notif?'On':'Off','notifications'],['Limits and KYC','Tier '+S.tier+' · '+fmt0(limit())+' daily','kyc'],['Security','PIN and fingerprint','security'],['Recipients',S.people.length+' people','recipients'],['Statement','Download PDF','statement'],['Scheduled payments',S.scheduled.length+' active','scheduled'],['Split bill','Share a bill with friends','split']].map(r=>`<div class="row" onclick="go('${r[2]}')"><span><b>${r[0]}</b><br><span class="muted">${r[1]}</span></span><span>›</span></div>`).join('')}
+<div class="row"><span><b>Currency</b><br><span class="muted">Main account currency</span></span><b>NGN ₦</b></div>
+<label>Theme</label>${themePicker()}
+<label>Language</label><div style="display:flex;gap:10px;margin:10px 0 22px;flex-wrap:wrap;max-width:100%">${['English','Yoruba'].map(t=>`<button class="pill ${S.lang==t?'':'grey'}" style="${S.lang==t?'background:#111;color:#fff':''}" onclick="S.lang='${t}';render();toast('${t} saved')">${t}</button>`).join('')}</div>
+<div class="row"><span><b>Button sounds</b><br><span class="muted">Click sound on buttons</span></span><button class="pill ${S.sound?'':'grey'}" style="${S.sound?'background:#111;color:#fff':''}" onclick="S.sound=!S.sound;render()">${S.sound?'On':'Off'}</button></div>
+<div class="row"><span><b>Read balance aloud</b><br><span class="muted">${S.lang} voice</span></span><button class="pill grey" onclick="try{let u=new SpeechSynthesisUtterance('Your balance is '+fmt(S.balance));speechSynthesis.speak(u)}catch(e){toast('Audio not available here')}">Listen</button></div>
+<div class="row"><span><b>Voice commands</b><br><span class="muted">Speak to send, request, pay bills. PIN always confirms.</span></span><button class="pill ${S.voice?'':'grey'}" style="${S.voice?'background:#111;color:#fff':''}" onclick="S.voice=!S.voice;render()">${S.voice?'On':'Off'}</button></div>
+</div>`,
+success:()=>`<div class="screen success" onclick="HIST=[];S.view=S.returnTo||'home';render()"><h2><span class="check">✓</span><br>${fmt0(amountVal())}</h2><p style="font-size:19px">${S.mode=='Send'?'Sent to':'Requested from'} ${S.person}</p><button class="pill" style="background:#fff;color:#111;padding:16px 34px;margin-top:70px" onclick="event.stopPropagation();downloadReceipt(S.person,(S.mode=='Send'?'-':'+')+fmt0(amountVal()),'Just now')">Show receipt</button><p style="margin-top:26px;opacity:.9">Tap anywhere else to close</p></div>`};
+function bindSwipe(){let el=document.getElementById('swipe');if(!el)return;let x0=null;
+el.addEventListener('click',()=>confirmPay());el.addEventListener('pointerdown',e=>x0=e.clientX);
+el.addEventListener('pointermove',e=>{if(x0===null)return;let d=Math.max(0,e.clientX-x0);document.getElementById('arr').style.transform='translateX('+Math.min(d,90)+'px)'});
+el.addEventListener('pointerup',e=>{let d=e.clientX-x0;x0=null;if(d>70)confirmPay()});
+el.addEventListener('dblclick',()=>confirmPay())}
+let edgeX=null;
+document.addEventListener('pointerdown',e=>{edgeX=e.clientX<28?e.clientX:null});
+document.addEventListener('pointerup',e=>{if(edgeX!==null&&e.clientX-edgeX>70)back();edgeX=null});
+function downloadReceipt(name,amt,date){
+let c=document.createElement('canvas');c.width=800;c.height=1050;let x=c.getContext('2d');
+x.fillStyle='#ffffff';x.fillRect(0,0,800,1050);x.fillStyle='#111111';x.font='900 54px Arial';x.fillText('Rocketa',60,100);
+x.font='400 30px Arial';x.fillStyle='#666';x.fillText('Payment receipt',60,155);
+x.fillStyle='#16a34a';x.beginPath();x.arc(400,300,70,0,7);x.fill();x.fillStyle='#fff';x.font='900 72px Arial';x.textAlign='center';x.fillText('✓',400,325);x.textAlign='left';
+x.fillStyle='#111';x.font='900 58px Arial';x.fillText(amt,60,500);x.font='400 32px Arial';x.fillText(name,60,565);x.fillStyle='#666';x.fillText(date,60,620);
+x.fillStyle='#666';x.fillText('Sender',60,680);x.fillStyle='#111';x.font='700 34px Arial';x.fillText(S.myName,60,725);x.font='400 29px Arial';x.fillStyle='#666';x.fillText('Rocketa · '+fmtAcct(),60,770);
+x.fillText('Recipient',60,845);x.fillStyle='#111';x.font='700 34px Arial';x.fillText(name,60,890);x.font='400 29px Arial';x.fillStyle='#666';x.fillText((S.bankDest||'Rocketa')+' · ···· '+(S.acct||'7642'),60,935);
+x.fillStyle='#16a34a';x.font='700 30px Arial';x.fillText('Successful',560,155);
+S.receiptImg=c.toDataURL('image/png');go('receipt')}
+function downloadPDF(title,lines){
+let esc=s=>s.replace(/\\/g,'').replace(/\(/g,'').replace(/\)/g,'').replace(/₦/g,'NGN ');
+let content='BT /F1 22 Tf 50 790 Td ('+esc(title)+') Tj /F1 13 Tf '+lines.map(l=>'0 -28 Td ('+esc(l)+') Tj').join(' ')+' ET';
+let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>','<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+let pdf='%PDF-1.4\n',off=[];
+objs.forEach((o,i)=>{off.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+let xref=pdf.length;pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n ').join('\n')+'\ntrailer << /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+let a=document.createElement('a');a.href='data:application/pdf;base64,'+btoa(unescape(encodeURIComponent(pdf)));a.download=title.toLowerCase().replace(/ /g,'-')+'.pdf';a.click();toast('PDF downloaded')}
+function render(){try{document.body.dataset.theme=S.theme}catch(e){}try{let c={...S};delete c.qr;delete c.pinHash;delete c.pendingNewPin;delete c.userPin;delete c.pendingPin;delete c.pass;delete c.pin;delete c.bvn;delete c.nin;localStorage.setItem('rocketa-v2',JSON.stringify(c))}catch(e){}document.getElementById('app').innerHTML=(S.banner?`<div class="banner" onclick="S.banner='';go('notifications')"><b>Money received</b><br>${S.banner}</div>`:'')+V[S.view]()+nav()+(S.toast?`<div class="toast">${S.toast}</div>`:'');bindSwipe();if(S.view=='home'&&getSession()&&!window._notifAsked){window._notifAsked=true;requestNotifPermission()}}
+try{let saved=JSON.parse(localStorage.getItem('rocketa-v2')||'null');if(saved)Object.assign(S,saved,{view:'welcome',pin:'',error:'',toast:''})}catch(e){}
+/* Migration: recipients only after a successful send. Strip sample/added-but-never-sent people and sample data. */
+try{let SAMPLE=['Tunde','Aisha','Sodiq','Mary','Fagbemi','Olatidoye'];
+ let hadSample=(S.people||[]).some(p=>SAMPLE.includes(p[0])&&!p[4]);
+ S.people=(S.people||[]).filter(p=>p[6]=='sent'&&p[4]&&!(SAMPLE.includes(p[0])&&!p[5]));
+ let SAMPLETX=['Mama Bisi Foods','Tunde Adeyemi','Oye Print Hub','Aisha Bello','Fresh Laundry','Glow Salon','Sodiq Olatunji'];
+ if((S.txns||[]).some(t=>SAMPLETX.includes(t[0])))S.txns=S.txns.filter(t=>!SAMPLETX.includes(t[0])&&t[0]!='Airtime');
+ S.cards=(S.cards||[]).filter(c=>!['7642','5123','3413'].includes(c[1])||!hadSample);
+ if(hadSample){S.scheduled=(S.scheduled||[]).filter(x=>x[0]!='Hostel rent'&&x[0]!='Ajo contribution');if(S.pot==64000)S.pot=0;if(S.spending==18500)S.spending=0}
+}catch(e){}
+track('app_open',{first_open:!localStorage.getItem('rocketa-opened')});try{localStorage.setItem('rocketa-opened','1')}catch(e){}
+try{let ses0=getSession();if(ses0&&ses0.user&&ses0.user.email)S.email=ses0.user.email.toLowerCase()}catch(e){}
+S.pinHash='';
+if(getSession()){S.view='pin';S.pin='';S.pinFor='login'}
+render();
+if(getSession()){(async()=>{let ok=await ensureSession();if(!ok){localStorage.removeItem('rocketa-session');clearAccountState();S.email='';S.view='signin';S.error='Session expired. Sign in again.';render();return}
+ let ses=getSession();if(ses&&ses.user&&ses.user.email)S.email=ses.user.email.toLowerCase();
+ let hasPin=await loadPinFromSession(null);await syncFromServer();
+ if(S.view=='pin'){S.pinFor=hasPin?'login':'setpin';render()}})()}
+</script></body></html>

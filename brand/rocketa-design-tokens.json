@@ -1,0 +1,59 @@
+{
+  "brand": {
+    "name": "Rocketa",
+    "tagline": "Money at rocket speed",
+    "market": "Oye Ekiti, Nigeria",
+    "languages": [
+      "English",
+      "Yoruba"
+    ]
+  },
+  "colors": {
+    "navy": "#01204F",
+    "sky": "#1687E8",
+    "orange": "#FF7A1A",
+    "gold": "#F2B705",
+    "ink": "#071A38",
+    "slate": "#64748F",
+    "lightBackground": "#F3F6FC",
+    "darkBackground": "#020B1D",
+    "success": "#07865A",
+    "danger": "#D64545",
+    "white": "#FFFFFF"
+  },
+  "typography": {
+    "display": "Sora",
+    "body": "Inter",
+    "fallback": "system-ui, Roboto, sans-serif",
+    "numbers": "tabular-nums"
+  },
+  "radius": {
+    "card": 18,
+    "button": 14,
+    "input": 14,
+    "chip": 999
+  },
+  "spacing": {
+    "screenPadding": 20,
+    "cardPadding": 16,
+    "sectionGap": 24
+  },
+  "themes": [
+    "light",
+    "dark",
+    "system"
+  ],
+  "wallpapers": [
+    "Oye Night",
+    "Ankara Lines",
+    "Sunset Market",
+    "Ekiti Green",
+    "User photo"
+  ],
+  "rules": [
+    "Wallpaper on Home/Profile only",
+    "Voice starts transactions; PIN or fingerprint confirms",
+    "Mask account and card numbers by default",
+    "Never use Visa/Mastercard marks without an issuing partner"
+  ]
+}
